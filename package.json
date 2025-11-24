@@ -1,0 +1,36 @@
+{
+  "name": "schema-universal-converter",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Universal schema converter supporting JSON Schema, TypeScript types, Zod, OpenAPI, GraphQL, Protobuf, and Avro. Convert between formats, validate schemas, generate types, and maintain consistency across your stack.",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc && node dist/main.js",
+    "test": "echo \"Tests coming soon\" && exit 0"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.7.0",
+    "json-schema-to-typescript": "^13.1.0",
+    "zod-to-json-schema": "^3.22.0",
+    "zod": "^3.22.0",
+    "openapi-types": "^12.1.0",
+    "graphql": "^16.8.0",
+    "protobufjs": "^7.2.5",
+    "avsc": "^5.7.7",
+    "ts-json-schema-generator": "^1.5.0",
+    "ajv": "^8.12.0",
+    "js-yaml": "^4.1.0",
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0",
+    "@types/js-yaml": "^4.0.9"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

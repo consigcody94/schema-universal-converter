@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "schema-universal-converter",
+  "title": "Schema Universal Converter",
+  "description": "Convert between JSON Schema, TypeScript, Zod, OpenAPI, GraphQL, Protobuf, and Avro. Maintain schema consistency across your entire stack. Generate types, validate schemas, and transform between formats with zero manual work.",
+  "version": "1.0.0",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md"
+}

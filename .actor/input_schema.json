@@ -1,0 +1,83 @@
+{
+  "title": "Schema Universal Converter Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sourceFormat": {
+      "title": "Source Schema Format",
+      "type": "string",
+      "description": "Format of the input schema",
+      "editor": "select",
+      "enum": ["json-schema", "typescript", "zod", "openapi", "graphql", "protobuf", "avro"],
+      "enumTitles": ["JSON Schema", "TypeScript Types", "Zod Schema", "OpenAPI 3.0", "GraphQL SDL", "Protobuf", "Avro"]
+    },
+    "targetFormats": {
+      "title": "Target Output Formats",
+      "type": "array",
+      "description": "Formats to convert to (select multiple)",
+      "editor": "json",
+      "default": ["typescript", "zod"],
+      "items": {
+        "type": "string",
+        "enum": ["json-schema", "typescript", "zod", "openapi", "graphql", "protobuf", "avro"]
+      }
+    },
+    "schemaSource": {
+      "title": "Schema Source",
+      "type": "string",
+      "description": "Source of the schema: direct input, URL, or file path",
+      "editor": "select",
+      "default": "direct",
+      "enum": ["direct", "url", "file"],
+      "enumTitles": ["Direct Input", "URL", "File Path"]
+    },
+    "schemaInput": {
+      "title": "Schema Input",
+      "type": "string",
+      "description": "Schema content (paste JSON/TypeScript/etc), URL, or file path",
+      "editor": "textarea",
+      "example": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\" },\n    \"age\": { \"type\": \"number\" }\n  }\n}"
+    },
+    "conversionOptions": {
+      "title": "Conversion Options",
+      "type": "object",
+      "description": "Customize conversion behavior",
+      "editor": "json",
+      "default": {
+        "typescript": {
+          "bannerComment": "/* Auto-generated types */",
+          "style": {
+            "semi": true,
+            "singleQuote": true
+          },
+          "strictIndexSignatures": false
+        },
+        "zod": {
+          "strict": true,
+          "errorMessages": true
+        },
+        "openapi": {
+          "version": "3.0.0",
+          "includeExamples": true
+        },
+        "graphql": {
+          "includeDescriptions": true,
+          "nullableArrayItems": false
+        }
+      }
+    },
+    "validateSchema": {
+      "title": "Validate Schema Before Conversion",
+      "type": "boolean",
+      "description": "Run validation on source schema",
+      "default": true
+    },
+    "generateExamples": {
+      "title": "Generate Example Values",
+      "type": "boolean",
+      "description": "Create example data conforming to schema",
+      "default": false
+    }
+  },
+  "required": ["sourceFormat", "targetFormats", "schemaSource", "schemaInput"]
+}
